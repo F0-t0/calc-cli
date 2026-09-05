@@ -34,7 +34,6 @@ int main() {
     }
 
     if (current == "exit") {
-      nextline();
       break;
     }
 
@@ -45,6 +44,10 @@ int main() {
       nextline();
       printresult = false;
       string amountback;
+      if (previousResults.size() == 0) {
+        cout << "≥ No history\n";
+        continue;
+      }
       if (current.length() > 1 && current[1] == ' ') {
         amountback = current.substr(2);
       } else {
@@ -63,8 +66,8 @@ int main() {
           string expr = previousExpressions[amountback_i];
           cout << expr << " = " << val << "\n";
         } else {
-          cout << "≥ Invalid index (history size: " << previousResults.size()
-               << ")\n";
+          cout << "≥ Invalid index (history size: "
+               << previousResults.size() - 1 << ")\n";
         }
       } catch (const std::exception &) {
         cout << "≥ Invalid number\n";
