@@ -83,9 +83,9 @@ int main() {
 
     if (current == "vh") {
       printresult = false;
-      cout << "|------Expression------|----Result----|\n";
+      cout << "|Nr|------Expression------|----Result----|\n";
       for (int i = 0; i < previousResults.size(); i++) {
-        cout << "| " << previousExpressions[i] << "  |  " << previousResults[i]
+        cout << "[" << i << "] " << previousExpressions[i] << "  |  " << previousResults[i]
              << "\n";
       }
       cout << "|----------------------|--------------|" << "\n";
